@@ -146,4 +146,4 @@ async function aiSuspicious(limit) {
   }));
 }
 
-module.exports = { AI_BASE, aiSearch, aiRecommendations, aiCompare, aiSuspicious };
+module.exports = { AI_BASE, aiGet, aiPost, aiSearch, aiRecommendations, aiCompare, aiSuspicious };

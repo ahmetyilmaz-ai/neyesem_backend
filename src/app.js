@@ -12,6 +12,43 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+// ============================================================================
+// AI PASSTHROUGH — mobil uygulama AI ile birebir aynı uçları backend üzerinden
+// kullanabilsin diye (mobil yalnızca baseUrl'i :3000 yapar, başka değişiklik yok).
+// Backend bu istekleri semantik AI motoruna iletir, AI'ın cevabını aynen döndürür.
+// ============================================================================
+app.get("/homepage", async (req, res) => {
+  try {
+    res.json(await aiProxy.aiGet(`/homepage?limit=${Number(req.query.limit) || 8}`));
+  } catch (err) {
+    res.status(503).json({ error: "AI servisine erişilemiyor", detail: err.message });
+  }
+});
+
+app.post("/recommend", async (req, res) => {
+  try {
+    res.json(await aiProxy.aiPost("/recommend", req.body || {}));
+  } catch (err) {
+    res.status(503).json({ error: "AI servisine erişilemiyor", detail: err.message });
+  }
+});
+
+app.post("/compare", async (req, res) => {
+  try {
+    res.json(await aiProxy.aiPost("/compare", req.body || {}));
+  } catch (err) {
+    res.status(503).json({ error: "AI servisine erişilemiyor", detail: err.message });
+  }
+});
+
+app.get("/suspicious-discounts", async (req, res) => {
+  try {
+    res.json(await aiProxy.aiGet(`/suspicious-discounts?limit=${Number(req.query.limit) || 20}`));
+  } catch (err) {
+    res.status(503).json({ error: "AI servisine erişilemiyor", detail: err.message });
+  }
+});
+
 const dataDir = path.join(__dirname, "../data");
 const restaurantsPath = path.join(dataDir, "restaurants.json");
 const getirOutputPath = path.join(dataDir, "getir_output");
